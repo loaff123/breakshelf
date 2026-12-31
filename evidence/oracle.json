@@ -1,0 +1,1 @@
+{"seed": 714829, "cases": 308, "seeded": 300, "infeasible": 53, "fixedFeasibleModels": 32, "multipleCells": 37, "possible": 158, "guaranteed": 76, "pairImproves": 77, "pairBracketRadius": 1e-05, "exactBands": 55, "maxAbsErrorExcludingSlack": 3.416289473534562e-11, "slackBracketRadius": 1e-05, "rejectedControls": ["missing model", "low extremum", "suboptimal pair"]}

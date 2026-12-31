@@ -1,0 +1,127 @@
+:root {
+  --ink:#142f32; --teal:#006d65; --rust:#a53c12; --muted:#475f61;
+  --line:#cbd5cf; --paper:#f5f5ef; --bg:#fffefa; --deep:#604c93;
+  color:var(--ink); background:var(--paper); font:16px/1.45 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body,p,h1,h2 {margin:0}
+.wrap {width:min(1200px,94%); margin:auto}
+header {background:var(--bg); border-bottom:1px solid var(--line)}
+header .wrap, .row, footer, .intro, .brand, button, .legend, h2, .status {display:flex; align-items:center; gap:12px}
+header .wrap {padding:14px 0}
+.brand {font:bold 26px Georgia,serif; letter-spacing:-1px}
+.field {color:var(--muted); border-left:1px solid var(--line); padding-left:16px; margin-left:4px}
+button,select,input,textarea {
+  font:inherit; color:inherit; background:var(--bg); padding:8px 12px;
+  border:1px solid #a7b8b3; border-radius:6px; min-height:40px;
+}
+select, button, input[type=range], summary {cursor:pointer}
+button,select {font-weight:600; font-size:.9rem}
+button {justify-content:center; gap:8px; white-space:nowrap}
+button:hover,select:hover {background:#e6efea}
+button[aria-pressed=true] {color:var(--teal); background:#deefea; border-color:var(--teal)}
+button.solid {background:var(--ink); color:white; border-color:transparent}
+.solid:hover {background:var(--teal)}
+button:disabled {opacity:.55; cursor:default}
+#lang {margin-left:auto; border-color:transparent; font-weight:500}
+:focus-visible {outline:3px solid #194cad; outline-offset:3px}
+.intro {justify-content:space-between; gap:30px; padding:29px 0}
+h1 {font:normal clamp(1.85rem,3.6vw,3rem)/1.11 Georgia,serif; letter-spacing:-.038em; margin-bottom:12px}
+:lang(zh-Hans) h1 {font-family:serif; letter-spacing:0}
+p,.field,.hint,footer {color:var(--muted)}
+.intro p {max-width:710px}
+#layers {width:30%; min-width:260px}
+#layers svg {display:block; width:100%}
+.controls {display:grid; grid-template-columns:1fr 1fr; gap:28px; padding:17px 21px}
+section:not(.notes), #custom, #conflict, #error {background:var(--bg); border:1px solid var(--line); border-radius:10px}
+label {display:block; font-size:.83rem; font-weight:650}
+.control label {margin-bottom:6px}
+select,input[type=range] {flex:1; min-width:0; width:100%}
+input[type=range] {accent-color:var(--teal); padding:0; margin:0}
+#margin {width:96px; text-align:right}
+#custom,#conflict,#error {margin-top:12px; padding:20px}
+#custom .row {justify-content:space-between}
+#custom p {margin:12px 0; font-size:.9rem}
+textarea {font:14px/1.4 monospace; width:100%; resize:vertical}
+#error,#conflict {color:#862c10; border-color:#d69269; background:#fff0e3}
+.status {margin:18px 0; font-size:.96rem; flex-wrap:wrap; gap:6px 14px}
+.status strong {display:inline-flex; align-items:center; gap:8px; color:var(--teal)}
+.status strong::before {content:""; width:11px; height:11px; border:1px solid currentColor; border-radius:50%; background:var(--teal)}
+.status .some::before {background:linear-gradient(90deg,var(--teal) 50%,transparent 50%)}
+.status .none::before {background:transparent}
+.plots {display:grid; grid-template-columns:2fr 3fr; gap:18px}
+section {padding:20px; min-width:0}
+.plots section {display:flex; flex-direction:column}
+h2 {font-size:1.18rem; letter-spacing:-.025em}
+h2 span:first-child {font:600 .81rem monospace; color:var(--rust); letter-spacing:0}
+.legend {flex-wrap:wrap; font-size:.82rem; gap:6px 17px; margin:10px 0 8px}
+.key {display:inline-flex; gap:6px; align-items:center}
+.key::before {content:""; width:16px; height:3px; background:currentColor}
+.visible::before,.hidden::before {height:11px; background:#42b3a0; border:1px solid var(--teal)}
+.hidden::before {background:repeating-linear-gradient(125deg,#e4e6dd 0 3px,#a2aba5 3px 4px); border-color:#657471}
+.middle {color:var(--rust)}
+.direct {color:var(--teal)}
+.deep {color:var(--deep)}
+.pick::before {width:8px; height:8px; border:2px solid currentColor; border-radius:50%; background:var(--bg)}
+#space,#arrivals {display:block; width:100%; height:258px; cursor:crosshair; touch-action:pan-y}
+#space,#arrivals {font-size:12px; fill:var(--muted)}
+.hint {font-size:.82rem; margin:7px 0 auto}
+.readout {display:flex; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:12px; margin-top:14px}
+.readout div {flex:1; font-size:.8rem; white-space:nowrap}
+.readout b {font-size:1.05rem; display:block; margin-top:2px}
+.witnesses,#window {margin-top:14px}
+.witnesses button {flex:1}
+#window {background:#f2f1e9; font-size:.87rem; border-radius:5px; padding:10px 12px}
+.report {margin-top:18px}
+#coverage {display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0}
+#coverage b {display:block; color:var(--teal); font-size:1.2rem}
+#best,#coverage,.notes {font-size:.92rem}
+.notes {padding:18px 0}
+.notes p {margin-bottom:12px}
+details {max-width:860px}
+summary {font-weight:650; padding:8px 0}
+.math {color:var(--ink); font-size:1.05rem}
+a {color:var(--teal)}
+footer {border-top:1px solid var(--line); padding:20px 0; font-size:.83rem}
+[hidden] {display:none!important}
+@media(max-width:1000px) {
+  .plots {grid-template-columns:43fr 57fr; gap:12px}
+  .controls {grid-template-columns: 1.1fr 1fr}
+  section,.controls {padding:14px}
+  .row,.controls {gap:8px}
+  .witnesses button {padding-inline:5px}
+}
+@media(max-width:780px) {
+  .wrap {width:min(94%,640px)}
+  .intro {display:block; padding:18px 0}
+  .intro p {font-size:.91rem}
+  .field {display:none}
+  .controls,.plots,#coverage {grid-template-columns:1fr; gap:14px}
+  #layers {width:100%; display:flex; margin-top:13px}
+  #layers span {flex:1; text-align:center; font-size:.8rem; padding:5px 1px}
+  .status {font-size:.9rem}
+  .legend {gap:5px 12px}
+  .hint {margin-top:6px}
+}
+@media(max-width:500px) {
+  header .wrap,.brand,button {gap:6px}
+  .brand {font-size:21px}
+  .brand svg {width:27px}
+  button,select {padding:6px 8px; font-size:.82rem}
+  h2 {font-size:1.08rem}
+  .readout {gap:8px}
+  .readout b {font-size:.93rem}
+  #readings div {flex-basis:39%}
+  #bounds div {flex-basis:100%}
+  #bounds b {float:right}
+  #space,#arrivals {height:220px}
+}
+@media(max-width:360px) {
+  #download svg {display:none}
+  .brand {font-size:19px}
+  button,select {padding:5px; font-size:.78rem}
+  .readout b {font-size:.89rem}
+  .legend {font-size:.75rem}
+}
+#conflict p, #pair {margin:10px 0}
