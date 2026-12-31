@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BreakShelf · Seismic refraction</title>
+  <meta name="theme-color" content="#153f40">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg aria-hidden="true" width="39" height="33" viewBox="0 0 39 33">
+    <path d="M1 16h6l4-7 5 14L22 2l5 14h11" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M1 24h9l6 5 8-5h14M1 30h8m15 0h14" fill="none" stroke="#ab4119" stroke-width="2.7"/>
+  </svg>BreakShelf</div>
+  <span class="field" data-zh="地震折射法">Seismic refraction</span>
+  <button id="lang" lang="zh-Hans">中文</button>
+  <button id="download" class="solid" disabled>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    <span data-zh="导出 JSON">Export JSON</span>
+  </button>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1 data-zh="中间层折射波能否先到？">Can the middle wave arrive first?</h1>
+      <p data-zh="测时误差允许多种厚度组合。比较所有符合初至时间的模型，找出能分辨中间层的观测距离。">Explore every thickness pair that fits the first arrivals. Find where the middle wave can beat both alternatives by a specified time.</p>
+    </div>
+    <div id="layers"></div>
+  </div>
+  <section class="controls" aria-labelledby="survey">
+    <div class="control">
+      <label id="survey" for="example" data-zh="观测数据">Survey</label>
+      <div class="row">
+        <select id="example">
+          <option value="sparse" data-zh="模拟 · 稀疏观测">Synthetic · Sparse picks</option>
+          <option value="split" data-zh="模拟 · 两个检波器">Synthetic · Two receivers</option>
+          <option value="lab" data-zh="教学 · SERC 实验 6">Teaching · SERC Lab 6</option>
+          <option value="conflict" data-zh="模拟 · 冲突观测">Synthetic · Conflict</option>
+        </select>
+        <button id="edit" aria-controls="custom" aria-expanded="false" data-zh="编辑数据">Edit data</button>
+      </div>
+    </div>
+    <div class="control">
+      <label for="margin" id="required" data-zh="所需领先时间">Required lead</label>
+      <div class="row">
+        <input id="slider" type="range" min="0.001" max="10" step="0.001" aria-labelledby="required ms">
+        <input id="margin" type="number" min="0.001" max="100" step="any" aria-describedby="ms">
+        <span id="ms">ms</span>
+      </div>
+    </div>
+  </section>
+  <div id="custom" hidden>
+    <div class="row">
+      <label for="editor" data-zh="输入 JSON · 自动计算">Input JSON · Live calculation</label>
+      <button id="reset" data-zh="恢复示例">Restore example</button>
+    </div>
+    <p data-zh="speeds 为三层递增速度 (m/s)，h1、h2 为厚度范围 (m)，margin 为所需领先时间 (0.001–100 ms)。picks 按距离递增排列，每行 [炮检距 m, 最早 ms, 最晚 ms]。">Use three increasing speeds (m/s), thickness ranges h1 and h2 (m) and a margin of 0.001–100 ms. Order picks by increasing distance as [offset m, earliest ms, latest ms].</p>
+    <textarea id="editor" rows="10" spellcheck="false" autocomplete="off"></textarea>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <div id="conflict" role="status" hidden></div>
+  <div id="results" hidden>
+    <div class="status" role="status" id="verdict"></div>
+    <div class="plots">
+      <section>
+        <h2><span>01</span><span data-zh="可行厚度组合">Feasible thicknesses</span></h2>
+        <div class="legend">
+          <span class="key visible" data-zh="可达到要求">Can meet lead</span>
+          <span class="key hidden" data-zh="无法达到要求">Falls short</span>
+        </div>
+        <div id="map" tabindex="0" role="group" aria-describedby="mapHint">
+          <svg id="space" aria-hidden="true"></svg>
+        </div>
+        <p class="hint" id="mapHint" data-zh="点击或用方向键选择最近的可行模型。">Click or use arrow keys to select the nearest fit.</p>
+        <div id="model" class="readout" aria-live="polite"></div>
+        <div class="row witnesses">
+          <button id="low" data-zh="最小峰值">Lowest peak</button>
+          <button id="high" data-zh="最大峰值">Highest peak</button>
+        </div>
+      </section>
+      <section>
+        <h2><span>02</span><span data-zh="走时与炮检距">Travel time vs offset</span></h2>
+        <div class="legend">
+          <span class="key direct" data-zh="直达波">Direct</span>
+          <span class="key middle" data-zh="中间层">Middle</span>
+          <span class="key deep" data-zh="深层">Deep</span>
+          <span class="key pick" data-zh="拾取区间">Pick band</span>
+        </div>
+        <div id="probe" tabindex="0" role="slider" aria-valuemin="0" aria-describedby="timeHint">
+          <svg id="arrivals" aria-hidden="true"></svg>
+        </div>
+        <p class="hint" id="timeHint" data-zh="点击或按左右键读数。实线为初至，阴影为所选模型满足要求的区间。">Click or use ← → to inspect. Solid lines mark first arrivals. Shading shows the selected model’s lead window.</p>
+        <div id="readings" class="readout"></div>
+        <div id="window"></div>
+      </section>
+    </div>
+    <section class="report">
+      <h2><span>03</span><span data-zh="布设检波器">Receiver placement</span></h2>
+      <div id="coverage"></div>
+      <p id="best"></p>
+      <p id="pair"></p>
+      <div id="bounds" class="readout"></div>
+    </section>
+  </div>
+  <section class="notes">
+    <p id="source"></p>
+    <details>
+      <summary data-zh="模型、单位与限制">Model, units and limitations</summary>
+      <p data-zh="假设水平平行层、各层速度固定且逐层增加，震源和检波器均位于地表。炮检距 x 和厚度 h₁、h₂ 的单位为米。令 sᵢ = 1000/vᵢ (ms/m)，aᵢⱼ = 2√(sᵢ² − sⱼ²)。">Assume flat layers with fixed, increasing speeds and a surface source and receivers. Offset x and thicknesses h₁, h₂ are in metres. Write sᵢ = 1000/vᵢ (ms/m) and aᵢⱼ = 2√(sᵢ² − sⱼ²).</p>
+      <p class="math">D = s₁x &nbsp; &nbsp; M = s₂x + a₁₂h₁ &nbsp; &nbsp; F = s₃x + a₁₃h₁ + a₂₃h₂</p>
+      <p data-zh="每个观测区间必须包含初至 min(D, M, F)。虚线为走时分支的延长或较晚到达部分，近距离可能不存在相应的折射射线。相对延长线的领先时间为 min(D, F) − M，正值表示中间层最先到达。峰值出现在 D = F 处。">Each pick band must contain the first arrival min(D, M, F). Dashed lines include later times and extrapolations. A corresponding refracted ray may not exist at short offsets. The middle wave’s lead against the extrapolated lines is min(D, F) − M, which peaks where D = F.</p>
+      <p data-zh="区间含端点，可能超出已有观测范围。图表数值已舍入。模型未考虑振幅、噪声或速度不确定性，时间上领先不保证现场可检测。">Intervals include endpoints and can extend beyond the survey. Displayed values are rounded. A time lead alone does not ensure field detection. Amplitude, noise and velocity uncertainty are outside this model.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span>BreakShelf</span><a href="./LICENSE" data-zh="MIT 许可证">MIT licence</a></footer>
+</body>
+</html>
