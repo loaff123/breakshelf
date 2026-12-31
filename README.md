@@ -1,5 +1,7 @@
 # BreakShelf
 
+[Open BreakShelf · 在线体验](https://loaff123.github.io/breakshelf/)
+
 Seven first arrivals fit two very different sections. In one, the middle head wave can arrive 9.25 ms early. In the other it always loses. Which receiver offsets could tell them apart?
 
 BreakShelf takes three fixed speeds and timing bands, keeps the whole set of compatible layer thicknesses and optimizes one or two receiver locations. You can explore fits without assigning a branch to each pick. A regular thickness grid can miss narrow solutions, including this [teaching example](lab.json).
